@@ -711,6 +711,52 @@ html[data-theme="dark"] .theme-toggle__thumb {
 }
 
 /* =========================================================
+   CONFIRMATION MODAL
+   ========================================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal[hidden] { display: none; }
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal__panel {
+  position: relative;
+  max-width: 360px;
+  width: 100%;
+  background: var(--surface-raised);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+  padding: 32px 28px;
+  text-align: center;
+  animation: modal-in 0.2s var(--ease);
+}
+
+.modal__title {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 20px;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
    FOOTER
    ========================================================= */
 

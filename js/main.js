@@ -71,6 +71,25 @@
       .join("&");
   }
 
+  var modal = document.getElementById("confirmModal");
+
+  function openModal() {
+    if (modal) modal.hidden = false;
+  }
+
+  function closeModal() {
+    if (modal) modal.hidden = true;
+  }
+
+  if (modal) {
+    Array.prototype.forEach.call(modal.querySelectorAll("[data-modal-dismiss]"), function (el) {
+      el.addEventListener("click", closeModal);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeModal();
+    });
+  }
+
   function wireForm(formId, noteId) {
     var form = document.getElementById(formId);
     var note = document.getElementById(noteId);
@@ -97,11 +116,17 @@
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encode(payload),
       })
-        .then(function () {
-          form.hidden = true;
+        .then(function (response) {
+          if (!response.ok) throw new Error("Form submission failed");
+          if (button) {
+            button.disabled = false;
+            button.textContent = "Notify me";
+          }
+          if (emailInput) emailInput.value = "";
           if (note) {
             note.textContent = "You're on the list — we'll email you the day Recibo launches.";
           }
+          openModal();
         })
         .catch(function () {
           if (button) {

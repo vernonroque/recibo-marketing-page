@@ -50,7 +50,7 @@
         currency you think in.
       </p>
 
-      <form class="hero__form" id="heroForm" name="early-access" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
+      <form class="hero__form" id="heroForm" name="early-access" method="POST" netlify>
         <input type="hidden" name="form-name" value="early-access" />
         <p class="hidden" aria-hidden="true">
           <label>Don't fill this out: <input name="bot-field" /></label>
@@ -238,7 +238,7 @@
       <h2 class="cta__headline">Be the first to snap a receipt.</h2>
       <p class="cta__subhead">Recibo is heading to the App Store. Leave your email and we'll let you know the moment it lands — nothing else.</p>
 
-      <form class="cta__form" id="ctaForm" name="early-access-footer" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
+      <form class="cta__form" id="ctaForm" name="early-access-footer" method="POST" netlify>
         <input type="hidden" name="form-name" value="early-access-footer" />
         <p class="hidden" aria-hidden="true">
           <label>Don't fill this out: <input name="bot-field" /></label>
@@ -271,6 +271,15 @@
       <p class="footer__fine">&copy; 2026 Recibo. All amounts shown are illustrative.</p>
     </div>
   </footer>
+
+  <!-- ===== EARLY-ACCESS CONFIRMATION MODAL ===== -->
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+    <div class="modal__backdrop" data-modal-dismiss></div>
+    <div class="modal__panel">
+      <p class="modal__title" id="confirmModalTitle">Thanks! We'll notify you when the app is available.</p>
+      <button type="button" class="btn btn--primary modal__close" data-modal-dismiss>Got it</button>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
