@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recibo — Snap a receipt. Understand every currency.</title>
+  <meta name="description" content="Recibo turns a photo of any receipt into a clear, converted, categorized spending dashboard. Coming first to iPhone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">
+        <span class="nav__logo-mark" aria-hidden="true"></span>
+        Recibo
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#early-access">Early access</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__thumb"></span>
+          </span>
+        </button>
+        <a href="#early-access" class="btn btn--small btn--primary">Get notified</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="eyebrow">Coming first to iPhone</p>
+      <h1 class="hero__headline">
+        Snap a receipt.<br />
+        Understand every currency.
+      </h1>
+      <p class="hero__subhead">
+        Recibo reads any receipt — in any currency — and turns it into one
+        clear dashboard of what you actually spend, converted into the
+        currency you think in.
+      </p>
+
+      <form class="hero__form" id="heroForm" name="early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="early-access" />
+        <p class="hidden" aria-hidden="true">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+        <label for="heroEmail" class="visually-hidden">Email address</label>
+        <input
+          type="email"
+          id="heroEmail"
+          name="email"
+          class="hero__input"
+          placeholder="you@email.com"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" class="btn btn--primary btn--large">Notify me</button>
+      </form>
+      <p class="hero__note" id="heroNote">No spam. One email, the day we launch.</p>
+    </section>
+
+    <!-- ===== SIGNATURE VISUAL: animated receipt scan ===== -->
+    <section class="scanner" aria-hidden="true">
+      <div class="scanner__frame">
+        <div class="receipt" id="receipt">
+          <div class="receipt__notch"></div>
+          <div class="receipt__row receipt__row--merchant">
+            <span class="receipt__merchant">Café San Alejo</span>
+            <span class="receipt__date">18 Jul</span>
+          </div>
+          <div class="receipt__divider"></div>
+
+          <div class="receipt__line" style="--delay: 1">
+            <span>Tinto x2</span><span>COP 6.000</span>
+          </div>
+          <div class="receipt__line" style="--delay: 2">
+            <span>Arepa de queso</span><span>COP 9.500</span>
+          </div>
+          <div class="receipt__line" style="--delay: 3">
+            <span>Jugo de mora</span><span>COP 8.000</span>
+          </div>
+          <div class="receipt__line" style="--delay: 4">
+            <span>Servicio</span><span>COP 2.350</span>
+          </div>
+
+          <div class="receipt__divider" style="--delay: 5"></div>
+          <div class="receipt__line receipt__line--total" style="--delay: 5">
+            <span>Total</span><span>COP 25.850</span>
+          </div>
+
+          <div class="receipt__convert" style="--delay: 6">
+            <span class="receipt__convert-arrow">↓ converted</span>
+            <span class="receipt__convert-amount" id="convertAmount">$6.32</span>
+          </div>
+
+          <div class="receipt__scanline"></div>
+        </div>
+      </div>
+      <p class="scanner__caption">Parsed in real time by the Recibo engine — merchant, line items, tax, and total, in the currency printed on the paper.</p>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how" id="how">
+      <h2 class="section-title">How it works</h2>
+
+      <ol class="how__list">
+        <li class="how__step">
+          <span class="how__index">01</span>
+          <h3>Snap</h3>
+          <p>Photograph any receipt, in any currency, right from your phone.</p>
+        </li>
+        <li class="how__step">
+          <span class="how__index">02</span>
+          <h3>Parse</h3>
+          <p>Recibo reads the merchant, every line item, and the total in seconds.</p>
+        </li>
+        <li class="how__step">
+          <span class="how__index">03</span>
+          <h3>See</h3>
+          <p>It lands in your dashboard, already converted and categorized.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== DASHBOARD MOCKUPS ===== -->
+    <section class="dashboard" id="dashboard">
+      <h2 class="section-title">One dashboard. Every currency.</h2>
+      <p class="section-subtitle">Three views into the same simple idea: spend clearly, wherever you are.</p>
+
+      <div class="phones">
+
+        <!-- Phone 1: Overview -->
+        <figure class="phone">
+          <div class="phone__frame">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <p class="mock__eyebrow">This month</p>
+              <p class="mock__big">$1,284.40</p>
+              <p class="mock__sub">≈ COP 5.240.000</p>
+
+              <div class="mock__bars">
+                <div class="mock__bar-row">
+                  <span>Food &amp; drink</span>
+                  <div class="mock__bar"><div class="mock__bar-fill" style="width: 72%"></div></div>
+                </div>
+                <div class="mock__bar-row">
+                  <span>Rent</span>
+                  <div class="mock__bar"><div class="mock__bar-fill" style="width: 55%"></div></div>
+                </div>
+                <div class="mock__bar-row">
+                  <span>Transport</span>
+                  <div class="mock__bar"><div class="mock__bar-fill" style="width: 24%"></div></div>
+                </div>
+                <div class="mock__bar-row">
+                  <span>Subscriptions</span>
+                  <div class="mock__bar"><div class="mock__bar-fill" style="width: 12%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Overview — spend, converted, by category</figcaption>
+        </figure>
+
+        <!-- Phone 2: Currency -->
+        <figure class="phone">
+          <div class="phone__frame">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <p class="mock__eyebrow">Spent in</p>
+              <div class="mock__currency-row">
+                <span class="mock__flag">COP</span>
+                <span class="mock__big mock__big--small">5.240.000</span>
+              </div>
+              <div class="mock__currency-row">
+                <span class="mock__flag">USD</span>
+                <span class="mock__big mock__big--small">1,284.40</span>
+              </div>
+              <p class="mock__rate">1 USD ≈ 4,080 COP · updated today</p>
+
+              <div class="mock__line-chart" aria-hidden="true">
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <polyline points="0,45 25,40 50,42 75,30 100,34 125,20 150,24 175,10 200,14" />
+                </svg>
+              </div>
+              <p class="mock__caption">Your spend, in a currency you actually think in.</p>
+            </div>
+          </div>
+          <figcaption>Currency — the number that matters, front and center</figcaption>
+        </figure>
+
+        <!-- Phone 3: Receipt detail -->
+        <figure class="phone">
+          <div class="phone__frame">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <p class="mock__eyebrow">Receipt detail</p>
+              <p class="mock__merchant">Café San Alejo</p>
+              <p class="mock__meta">18 Jul · Food &amp; drink</p>
+
+              <div class="mock__items">
+                <div class="mock__item"><span>Tinto x2</span><span>6.000</span></div>
+                <div class="mock__item"><span>Arepa de queso</span><span>9.500</span></div>
+                <div class="mock__item"><span>Jugo de mora</span><span>8.000</span></div>
+                <div class="mock__item"><span>Servicio</span><span>2.350</span></div>
+                <div class="mock__item mock__item--total"><span>Total</span><span>25.850</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Detail — every line item, kept and searchable</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ===== TRUST STRIP ===== -->
+    <section class="trust">
+      <ul class="trust__list">
+        <li>Any currency</li>
+        <li>No manual entry</li>
+        <li>iOS first</li>
+        <li>Private by default</li>
+      </ul>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="cta" id="early-access">
+      <h2 class="cta__headline">Be the first to snap a receipt.</h2>
+      <p class="cta__subhead">Recibo is heading to the App Store. Leave your email and we'll let you know the moment it lands — nothing else.</p>
+
+      <form class="cta__form" id="ctaForm" name="early-access-footer" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="early-access-footer" />
+        <p class="hidden" aria-hidden="true">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+        <label for="ctaEmail" class="visually-hidden">Email address</label>
+        <input
+          type="email"
+          id="ctaEmail"
+          name="email"
+          class="hero__input"
+          placeholder="you@email.com"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" class="btn btn--primary btn--large">Notify me</button>
+      </form>
+      <p class="hero__note" id="ctaNote">No spam. One email, the day we launch.</p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#top" class="nav__logo footer__logo">
+        <span class="nav__logo-mark" aria-hidden="true"></span>
+        Recibo
+      </a>
+      <p class="footer__tagline">Built on the Recibo receipt-parsing engine.</p>
+      <p class="footer__fine">&copy; 2026 Recibo. All amounts shown are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
