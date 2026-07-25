@@ -226,6 +226,19 @@ html[data-theme="dark"] .theme-toggle__thumb {
   margin: 0 0 22px;
 }
 
+.hero__headline-icon-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.02em;
+}
+
+.hero__camera-icon {
+  width: 1.1em;
+  height: 1.2em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
 .hero__subhead {
   font-size: clamp(17px, 2vw, 20px);
   line-height: 1.5;
